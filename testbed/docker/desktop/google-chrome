@@ -1,0 +1,2 @@
+#!/bin/sh
+exec /opt/chrome-linux64/chrome --no-sandbox --class=google-chrome --lang=en-US --force-device-scale-factor=1 --disable-features=Translate "$@"

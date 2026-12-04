@@ -1,0 +1,11 @@
+api-keys/
+.env
+.venv/
+__pycache__/
+.pytest_cache/
+*.pyc
+.cache/
+data/
+dist/
+node_modules/
+vendor/

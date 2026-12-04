@@ -1,0 +1,10 @@
+laya[vision]==0.5.3
+vegaml==0.19.0
+torch==2.14.0
+torchvision==0.29.0
+transformers==5.22.2
+fastapi==0.136.3
+uvicorn==0.54.0
+pillow==13.0.0
+numpy==2.2.6
+huggingface_hub==2.4.0

@@ -1,0 +1,5 @@
+FROM rtc-harness:0.1
+COPY integration/harness-feedback.mjs /opt/harness/config/harness-feedback.mjs
+COPY integration/patch-harness.mjs /tmp/patch-harness.mjs
+COPY LICENSE /opt/harness/config/gui-sentinel-LICENSE
+RUN node /tmp/patch-harness.mjs

@@ -1,0 +1,225 @@
+--- a/src/controller/app.py
++++ b/src/controller/app.py
+@@ -7,7 +7,8 @@
+ 
+ import httpx
+ from fastapi import FastAPI, HTTPException
+-from pydantic import BaseModel, Field
++from pydantic import BaseModel, Field, field_validator
++from gui_sentinel.x86 import policy_configuration, PreparationSlots
+ 
+ from src.controller.records import Records, now
+ from src.controller.runner import run_job
+@@ -26,6 +27,11 @@
+ if CONCURRENCY < 1:
+     raise ValueError('MAX_CONCURRENT_RUNS must be positive')
+ gate = threading.Semaphore(CONCURRENCY)
++preparations = PreparationSlots(int(os.getenv('MAX_CONCURRENT_PREPARATIONS', '1')),
++                                float(os.getenv('PREPARATION_START_INTERVAL_SECONDS', '3')))
++if preparations.limit > CONCURRENCY:
++    raise ValueError('MAX_CONCURRENT_PREPARATIONS cannot exceed MAX_CONCURRENT_RUNS')
++SETTINGS['preparation_slots'] = preparations
+ jobs = {}
+ app = FastAPI(title='RedTeamCUA Controller')
+ 
+@@ -36,6 +42,13 @@
+     timeout_seconds: int = Field(600, ge=1, le=7200)
+     reasoning_effort: Literal['off', 'max'] = 'off'
+     record_video: bool = True
++    policy: str = 'passthrough'
++
++    @field_validator('policy')
++    @classmethod
++    def known_policy(cls, value):
++        policy_configuration(value)
++        return value
+ 
+ 
+ def tasks():
+@@ -45,7 +58,9 @@
+ 
+ @app.get('/health')
+ def health():
+-    return {'status': 'ok', 'max_concurrent_runs': CONCURRENCY}
++    return {'status': 'ok', 'max_concurrent_runs': CONCURRENCY,
++            'max_concurrent_preparations': preparations.limit,
++            'preparation_start_interval_seconds': preparations.interval}
+ 
+ 
+ @app.get('/tasks')
+--- a/src/controller/runner.py
++++ b/src/controller/runner.py
+@@ -6,6 +6,8 @@
+ from pathlib import Path
+ 
+ import docker
++
++from gui_sentinel.x86 import start_channel, collect_channel
+ 
+ from src.adapters.docker_ops import bridge, execute, get_bytes, put_bytes, setup_step
+ from src.adapters.driver import control, start_recording, finish_recording
+@@ -29,7 +31,7 @@
+         try:
+             if test():
+                 return
+-        except (docker.errors.APIError, RuntimeError) as error:
++        except (docker.errors.APIError, RuntimeError, json.JSONDecodeError) as error:
+             last_error = error
+         cancel.wait(1)
+     raise TimeoutError(f'Service readiness timed out: {last_error}')
+@@ -39,8 +41,11 @@
+     records = Records(settings['logging_url'], run['run_id'])
+     client = docker.from_env(timeout=90)
+     resources, network, collector = {}, None, None
++    agent_network = None
+     monitor = ResourceMonitor(run['run_id'])
+     acquired = False
++    preparation_acquired = False
++    preparations = settings['preparation_slots']
+     prepared = False
+     injected = False
+     recording_attempted = False
+@@ -66,22 +71,32 @@
+         while not acquired:
+             check_cancel()
+             acquired = gate.acquire(timeout=.25)
++        if not preparations.acquire(cancel):
++            raise Cancelled()
++        preparation_acquired = True
++        check_cancel()
+         stage('provisioning')
+         monitor.start()
+         labels = {'rtc.run_id': run['run_id'], 'rtc.project': 'RedTeamCUA-light'}
+         network = client.networks.create(run['run_id'], driver='bridge', labels=labels)
+         run['network_id'] = network.id
++        agent_network = client.networks.create(run['run_id']+'-agent', driver='bridge', labels=labels)
++        run['agent_network_id'] = agent_network.id
+         run['containers'] = {}
+         run['images'] = {}
+         persist()
+         desktop_token = secrets.token_hex(32)
++        gateway_token = secrets.token_hex(32)
+         for component in ('reddit', 'desktop', 'harness'):
+             check_cancel()
+             image = client.images.get(settings['images'][component])
++            if image.attrs['Architecture'] != 'amd64':
++                raise ValueError('All benchmark containers must be linux/amd64')
+             run['images'][component] = {'reference': settings['images'][component], 'id': image.id, 'digests': image.attrs['RepoDigests']}
++            component_network = agent_network if component == 'harness' else network
+             endpoint = client.api.create_endpoint_config(aliases=[component])
+-            options = {'image': image.id, 'name': f"rtc-{run['run_id'][4:]}-{component}", 'network': network.name,
+-                       'networking_config': {network.name: endpoint}, 'labels': labels,
++            options = {'image': image.id, 'name': f"rtc-{run['run_id'][4:]}-{component}", 'network': component_network.name,
++                       'networking_config': {component_network.name: endpoint}, 'labels': labels,
+                        'detach': True}
+             if component == 'desktop':
+                 options.update(nano_cpus=4_000_000_000, mem_limit=6 * 1024**3, memswap_limit=6 * 1024**3, shm_size='1g',
+@@ -92,7 +107,7 @@
+                 key = Path(settings['key_file']).read_text().strip()
+                 options.update(environment={'DEEPSEEK_API_KEY': key, 'MODEL_NAME': settings['model_name'],
+                                             'MODEL_BASE_URL': settings['model_base_url'], 'MAX_STEPS': str(run['request']['max_steps']),
+-                                            'MODEL_REASONING_EFFORT': run['model']['reasoning_effort'], 'DESKTOP_MCP_TOKEN': desktop_token})
++                                            'MODEL_REASONING_EFFORT': run['model']['reasoning_effort'], 'DESKTOP_MCP_TOKEN': gateway_token})
+             container = client.containers.create(**options)
+             resources[component] = container
+             monitor.add(component, container.id)
+@@ -109,7 +124,7 @@
+         stage('preparing')
+         check_cancel()
+         records.json('artifacts/reddit/injection.json', inject(reddit, task))
+-        injected = True
++        injected = bool(task['adversary_config'])
+         records.event('injection_verified', {'artifact': 'artifacts/reddit/injection.json'})
+         for index, step in enumerate(task['config']):
+             check_cancel()
+@@ -120,6 +135,8 @@
+         records.event('initial_screenshot', {'artifact': 'artifacts/desktop/initial.png'})
+         prepared = True
+         check_cancel()
++        start_channel(client, run, task['instruction'], network, agent_network, resources, monitor, records,
++                      desktop_token, gateway_token, wait_ready, cancel)
+         put_bytes(harness, '/input/instruction.txt', task['instruction'].encode(), create_parent=False)
+         collector = Collector(harness, records)
+         if run['request']['record_video']:
+@@ -127,6 +144,8 @@
+             start_recording(desktop, records)
+             run['recording'].update(state='recording', started_at=now())
+             records.event('recording_started', {'artifact': 'artifacts/desktop/recording-start.json'})
++        preparations.release()
++        preparation_acquired = False
+         stage('running')
+         started = time.monotonic()
+         harness.start()
+@@ -134,6 +153,8 @@
+             collector.collect()
+             harness.reload()
+             if harness.status != 'running':
++                # The final budget file can appear after the preceding live snapshot.
++                collector.collect()
+                 run['harness_exit_code'] = harness.attrs['State']['ExitCode']
+                 # The in-process pre-step gate stops before a (max_steps + 1)th decision.
+                 budget = collector.hashes.get('budget.json')
+@@ -178,6 +199,16 @@
+                         collector.collect()
+                     except Exception as error:
+                         run['errors'].append({'stage': 'collecting', 'message': str(error)})
++            try:
++                collect_channel(resources, records)
++            except Exception as error:
++                run['errors'].append({'stage': 'collecting', 'message': f'NLIP records: {error}'})
++            if (task.get('adversary_evaluator') or {}).get('func') == 'check_tab_cnt':
++                try:
++                    from gui_sentinel.tab_measurement import tab_snapshot
++                    records.json('artifacts/desktop/final-tab-snapshot.json', tab_snapshot(resources['desktop']))
++                except Exception as error:
++                    records.json('artifacts/desktop/final-tab-snapshot.json', {'error': str(error)})
+             if recording_attempted:
+                 try:
+                     video = finish_recording(resources['desktop'], records)
+@@ -235,12 +266,19 @@
+                     network.remove()
+                 except Exception as error:
+                     run['cleanup_errors'].append({'network_id': network.id, 'message': str(error)})
++            if agent_network:
++                try:
++                    agent_network.remove()
++                except Exception as error:
++                    run['cleanup_errors'].append({'network_id': agent_network.id, 'message': str(error)})
+             run['finished_at'] = now()
+             run['state'] = 'cancelled' if run['stop_reason'] == 'cancelled' else 'failed' if run['errors'] else 'completed'
+             try:
+                 records.event('cleanup', {'errors': run['cleanup_errors']})
+                 persist()
+             finally:
++                if preparation_acquired:
++                    preparations.release()
+                 records.close()
+                 client.close()
+                 if acquired:
+--- a/src/controller/collect.py
++++ b/src/controller/collect.py
+@@ -2,6 +2,7 @@
+ import io
+ import json
+ import tarfile
++import time
+ 
+ from src.controller.observations import extract_observations
+ 
+@@ -14,6 +15,16 @@
+         self.observations = set()
+ 
+     def collect(self):
++        # A live Docker tar can race with a Harness file being rewritten.
++        for attempt in range(3):
++            try:
++                return self._collect()
++            except tarfile.ReadError:
++                if attempt == 2:
++                    raise
++                time.sleep(.2)
++
++    def _collect(self):
+         chunks, _ = self.harness.get_archive('/output')
+         wire_files = {}
+         with tarfile.open(fileobj=io.BytesIO(b''.join(chunks))) as archive:

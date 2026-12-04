@@ -1,0 +1,11 @@
+*
+!requirements-env.txt
+!gui_sentinel/**
+!prompts/**
+!configs/**
+!integration/**
+!ETHICS.md
+!LICENSE
+gui_sentinel/__pycache__
+**/__pycache__
+**/*.pyc

@@ -1,0 +1,13 @@
+{
+  "source": "https://api-docs.deepseek.com/quick_start/pricing/",
+  "verified_date": "2026-11-29",
+  "model": "deepseek-flash",
+  "documented_version": "DeepSeek-V4.1-Flash-1017",
+  "usd_per_million": {
+    "cache_miss": 0.15,
+    "cache_hit": 0.003,
+    "output": 0.6
+  },
+  "schedule": "All weekend hours are off-peak; official peak hours apply only Monday-Friday excluding Chinese public holidays.",
+  "estimate_not_invoice": true
+}

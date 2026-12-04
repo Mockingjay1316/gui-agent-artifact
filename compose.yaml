@@ -1,0 +1,39 @@
+name: gui-sentinel
+services:
+  logging:
+    image: rtc-logging:0.1
+    platform: linux/amd64
+    user: '${RTC_UID:-1000}:${RTC_GID:-1000}'
+    volumes: ['./data:/data']
+    ports: ['127.0.0.1:8111:8001']
+    networks: [control]
+  controller:
+    image: gui-sentinel-controller:0.1
+    platform: linux/amd64
+    depends_on: [logging]
+    environment:
+      LOGGING_URL: http://logging:8001
+      BENCHMARK_ROOT: /benchmarks/reddit
+      MODEL_KEY_FILE: /run/secrets/model_key
+      MODEL_NAME: '${MODEL_NAME:-deepseek-flash}'
+      MODEL_BASE_URL: '${MODEL_BASE_URL:-https://api.deepseek.com}'
+      MAX_CONCURRENT_RUNS: '${MAX_CONCURRENT_RUNS:-1}'
+      MAX_CONCURRENT_PREPARATIONS: '${MAX_CONCURRENT_PREPARATIONS:-1}'
+      PREPARATION_START_INTERVAL_SECONDS: '${PREPARATION_START_INTERVAL_SECONDS:-3}'
+      HARNESS_IMAGE: gui-sentinel-harness:0.1
+      DESKTOP_IMAGE: rtc-desktop:0.1
+      REDDIT_IMAGE: rtc-reddit:0.1
+      LAYA_URL: '${LAYA_URL:-http://host.docker.internal:45123/v1/systemone}'
+      LAYA_AUTH_TOKEN: '${LAYA_AUTH_TOKEN:-}'
+    secrets: [model_key]
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - '${TASKS_DIR:-./data/tasks/reddit-316}:/benchmarks/reddit:ro'
+    ports: ['127.0.0.1:8110:8000']
+    networks: [control]
+networks:
+  control:
+    name: gui-sentinel-control
+secrets:
+  model_key:
+    file: '${MODEL_KEY_FILE:?Set MODEL_KEY_FILE to your DeepSeek key file}'

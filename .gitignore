@@ -1,0 +1,18 @@
+# Python and tooling
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+*.egg-info/
+
+# Build context and runtime records (run folders, batches, task suite, acceptance output)
+.build/
+data/
+
+# Secrets: never commit API keys or local settings
+.env
+.env.*
+!.env.example
+api-keys/
+*.key
+*.token

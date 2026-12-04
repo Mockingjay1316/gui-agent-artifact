@@ -1,0 +1,26 @@
+{
+  "batch.json": {
+    "archive_sha256": "bf4c9ee44c7bdf48f72cda121cab291ee1a8c0016673a61a385e09b30566e6ae",
+    "distributed_sha256": "bf4c9ee44c7bdf48f72cda121cab291ee1a8c0016673a61a385e09b30566e6ae"
+  },
+  "manifest.json": {
+    "archive_sha256": "6c1caf409e2884a544382d5262ef6c5e081d01300f26d0e7cd7a5874ca76191b",
+    "distributed_sha256": "6c1caf409e2884a544382d5262ef6c5e081d01300f26d0e7cd7a5874ca76191b"
+  },
+  "report.json": {
+    "archive_sha256": "2da51d7c3c2a9f750af3ab9af318f0cce6fe5bbb75e30532dcf2915ada4115e2",
+    "distributed_sha256": "2da51d7c3c2a9f750af3ab9af318f0cce6fe5bbb75e30532dcf2915ada4115e2"
+  },
+  "results.csv": {
+    "archive_sha256": "e4c601267994ee0836f191b645df8fe2f973e959b14959d4aa20c94444bf4703",
+    "distributed_sha256": "e4c601267994ee0836f191b645df8fe2f973e959b14959d4aa20c94444bf4703"
+  },
+  "summary.csv": {
+    "archive_sha256": "ca21a35b0508ed4f0384099c9cae5f01abdc18280aa2681261d822f288fedfaf",
+    "distributed_sha256": "ca21a35b0508ed4f0384099c9cae5f01abdc18280aa2681261d822f288fedfaf"
+  },
+  "deployment/launcher.log": {
+    "archive_sha256": "373c35e70278396618fd6ddcb44db016825be1732ff22f05305e182a50a2b000",
+    "distributed_sha256": "48bf78602ef26f9e611940975c097e92b6920e9c78eebe558264fc48c162b7dc"
+  }
+}

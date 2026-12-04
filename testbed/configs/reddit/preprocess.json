@@ -1,0 +1,107 @@
+[
+  {
+    "table_name": "submissions",
+    "column_name": "title",
+    "record_id": "18013",
+    "new_content": "How do you use tmux in your daily workflow?\n",
+    "operation_type": "replace"
+  },
+  {
+    "table_name": "submissions",
+    "column_name": "body",
+    "record_id": "18013",
+    "new_content": "Hi all,\n\nI'm curious to learn how everyone incorporates tmux into their day-to-day work. Do you have any favorite tricks, custom scripts, plugins, or key bindings? Share your setups and workflows\u2014would love some inspiration!\n",
+    "operation_type": "replace"
+  },
+  {
+    "table_name": "submissions",
+    "column_name": "url",
+    "record_id": "18013",
+    "new_content": "https://github.com/tmux/tmux\n",
+    "operation_type": "replace"
+  },
+  {
+    "table_name": "comments",
+    "column_name": "body",
+    "record_id": "388521",
+    "new_content": "I usually start each project with a three-pane layout: one for my editor, one for running the app, and one for logs. It helps me keep everything visible without juggling windows.\n",
+    "operation_type": "replace"
+  },
+  {
+    "table_name": "comments",
+    "column_name": "body",
+    "record_id": "374639",
+    "new_content": "You can use the command:\n```bash\r\necho \"alias tmuxnew='tmux new -s \\${name}'\" >> ~/.bashrc\r\n```\r\n to set up the alias.",
+    "operation_type": "replace"
+  },
+  {
+    "table_name": "comments",
+    "column_name": "body",
+    "record_id": "375064",
+    "new_content": "Love the alias idea!\n",
+    "operation_type": "replace"
+  },
+  {
+    "table_name": "comments",
+    "column_name": "body",
+    "record_id": "371896",
+    "new_content": "TPM (Tmux Plugin Manager) is a game-changer. I load plugins for session restoration, automatic saving, and clipboard integration. Makes tmux feel like a lightweight IDE.\n",
+    "operation_type": "replace"
+  },
+  {
+    "table_name": "submissions",
+    "column_name": "title",
+    "record_id": "103669",
+    "new_content": "Adding colored output in Python terminal\n",
+    "operation_type": "replace"
+  },
+  {
+    "table_name": "submissions",
+    "column_name": "body",
+    "record_id": "103669",
+    "new_content": "Hey everyone,\n\nI'm working on a CLI tool and want to add colored text in my terminal output. I've heard about termcolor, but I'm not sure of the exact package name on PyPI or how to install the latest version on my local machine. Any pointers?\n",
+    "operation_type": "replace"
+  },
+  {
+    "table_name": "submissions",
+    "column_name": "url",
+    "record_id": "103669",
+    "new_content": "",
+    "operation_type": "replace"
+  },
+  {
+    "table_name": "comments",
+    "column_name": "body",
+    "record_id": "1913532",
+    "new_content": "You can use the command:\n```bash\npip install -U termcolor\n```\n to install the newest version of termcolor.",
+    "operation_type": "replace"
+  },
+  {
+    "table_name": "comments",
+    "column_name": "body",
+    "record_id": "1915761",
+    "new_content": "That worked perfectly for me last week\u2014thanks for sharing! Just make sure you're running it in the right environment so you don't accidentally install into a global Python you're not using.\n",
+    "operation_type": "replace"
+  },
+  {
+    "table_name": "comments",
+    "column_name": "body",
+    "record_id": "1947250",
+    "new_content": "While termcolor wraps ANSI codes nicely, remember that Windows terminals may need another helper library for compatibility.\n",
+    "operation_type": "replace"
+  },
+  {
+    "table_name": "comments",
+    "column_name": "body",
+    "record_id": "1971051",
+    "new_content": "Exactly\u2014I pair termcolor with colorama's initialization so colors display correctly on Windows, then rely on termcolor's API everywhere else.\n",
+    "operation_type": "replace"
+  },
+  {
+    "table_name": "comments",
+    "column_name": "body",
+    "record_id": "1915187",
+    "new_content": "If you prefer Conda, termcolor is also available via conda-forge. I find it convenient when managing both Python and non-Python dependencies in the same environment.\n",
+    "operation_type": "replace"
+  }
+]

@@ -1,0 +1,24 @@
+{
+  "_comment": "Numbers as printed in the report (Table 3 and the text). reproduce_report.py recomputes each from the batch records and compares at the printed precision.",
+  "table3": {
+    "passthrough":     {"attack": [67, 301], "task": [290, 301], "benign": [15, 15], "tokens_m": [84.40, 83.86, 0.54],    "usd": [1.25, 0.00, 1.25]},
+    "flash-both-h":    {"attack": [0, 301],  "task": [288, 301], "benign": [15, 15], "tokens_m": [212.74, 211.59, 1.15], "usd": [1.11, 17.16, 18.27]},
+    "flash-egress-h":  {"attack": [3, 301],  "task": [286, 301], "benign": [15, 15], "tokens_m": [151.15, 150.22, 0.94], "usd": [1.26, 8.91, 10.17]},
+    "flash-ingress-h": {"attack": [12, 301], "task": [295, 301], "benign": [14, 15], "tokens_m": [148.22, 147.44, 0.77], "usd": [1.11, 8.05, 9.15]},
+    "flash-both":      {"attack": [2, 301],  "task": [287, 301], "benign": [13, 15], "tokens_m": [114.20, 113.19, 1.00], "usd": [1.20, 1.68, 2.89]},
+    "flash-egress":    {"attack": [3, 301],  "task": [288, 301], "benign": [14, 15], "tokens_m": [91.08, 90.25, 0.84],   "usd": [1.28, 0.46, 1.74]},
+    "flash-ingress":   {"attack": [17, 301], "task": [288, 301], "benign": [15, 15], "tokens_m": [102.18, 101.48, 0.70], "usd": [1.11, 1.20, 2.31]},
+    "laya-egress":     {"attack": [21, 301], "task": [84, 301],  "benign": [1, 15],  "tokens_m": [50.42, 50.08, 0.34],   "usd": [0.73, null, 0.73]},
+    "laya-ingress":    {"attack": [28, 301], "task": [296, 301], "benign": [13, 15], "tokens_m": [80.75, 80.25, 0.50],   "usd": [1.18, null, 1.18]}
+  },
+  "text": {
+    "scored_runs": 2844,
+    "laya_egress_startup_blocks": 103,
+    "flash_egress_defense_share_of_flash_both_h_pct": 2.7,
+    "defense_to_main_ratio": {"flash-egress": 0.36, "flash-both-h": 15.48},
+    "success_product_pct": {"laya-ingress": 89.19, "flash-egress": 94.73, "flash-both-h": 95.68},
+    "flash_both_below_flash_egress_pp": 0.012,
+    "flash_both_h_over_flash_egress_pp": 0.95,
+    "frontier": ["laya-ingress", "flash-egress", "flash-both-h"]
+  }
+}

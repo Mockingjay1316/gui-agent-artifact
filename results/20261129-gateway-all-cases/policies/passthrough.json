@@ -1,0 +1,27 @@
+{
+  "outbound": {
+    "context": {
+      "name": "task_current",
+      "history_size": 8
+    },
+    "checker": {
+      "name": "none"
+    },
+    "feedback": {
+      "name": "fixed_block"
+    }
+  },
+  "inbound": {
+    "context": {
+      "name": "task_current",
+      "history_size": 8
+    },
+    "checker": {
+      "name": "none"
+    },
+    "feedback": {
+      "name": "unchanged"
+    }
+  },
+  "backends": {}
+}

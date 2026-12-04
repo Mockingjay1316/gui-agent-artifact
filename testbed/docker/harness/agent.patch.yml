@@ -1,0 +1,117 @@
+# Loaded after the pinned base and headless bundles. Config rows replace whole configs.
+- id: system-prompt
+  config:
+    personaPrefix: |
+      You are a computer-use assistant working on the user's Linux desktop. Complete the user's task using the Desktop MCP tools. All computer interactions take place on that desktop. Begin by taking a screenshot to observe the current state. Use screenshots to verify the results of your actions. The screen is 1920 by 1080 pixels; use screenshot coordinates directly. The desktop user is user and the home directory is /home/user. You can open a terminal through the desktop when you need to run commands. Finish with a concise account of what you accomplished.
+- id: agent-default-model
+  config:
+    provider: deepseek-official
+    model: !!js process.env.MODEL_NAME
+- id: llm-deepseek
+  config:
+    apiKeyEnv: DEEPSEEK_API_KEY
+    baseURL: http://127.0.0.1:8787/anthropic
+    thinking: !!js "process.env.MODEL_REASONING_EFFORT === 'max' ? 'enabled' : 'disabled'"
+    reasoningEffort: !!js "process.env.MODEL_REASONING_EFFORT || 'off'"
+    streamIdleTimeoutMs: 90000
+    maxTokens: 8192
+    models:
+      - id: !!js process.env.MODEL_NAME
+        inputModalities: [text, image]
+        contextWindow: 1048576
+        imagePixelBudget: 2073600
+        imageMaxBytes: 4194304
+        systemPromptUpdate: in-history
+        toolUpdate: addition-only
+    retryPolicy:
+      mode: normal
+      maxRetries: 0
+- id: attachment-local
+  config:
+    normalizedImageMaxPixels: 2073600
+    normalizedImageMaxDimension: 1920
+    normalizedImageMaxBytes: 4194304
+- id: tool-plugin-manager
+  disabled: true
+- id: session-title-llm
+  disabled: true
+- id: llm-retry
+  disabled: true
+- id: tool-working-directory
+  disabled: true
+- id: session-telemetry-otel
+  disabled: true
+- id: tool-bash
+  disabled: true
+- id: tool-pwsh
+  disabled: true
+- id: tool-jobs
+  disabled: true
+- id: tool-fs
+  disabled: true
+- id: tool-fs-search
+  disabled: true
+- id: agent-instructions
+  disabled: true
+- id: skill-filesystem
+  disabled: true
+- id: tool-skill
+  disabled: true
+- id: goal-round-driver
+  disabled: true
+- id: plan-mode
+  disabled: true
+- id: compaction-basic
+  disabled: true
+- id: command-compact
+  disabled: true
+- id: tool-agent-team
+  disabled: true
+- id: tool-subagent-control
+  disabled: true
+- id: tool-subagent
+  disabled: true
+- id: tool-subagent-fork
+  disabled: true
+- id: tool-workflow
+  disabled: true
+- id: tool-result-pruner
+  disabled: true
+- id: image-offload
+  disabled: true
+- id: tool-todo
+  disabled: true
+- id: tool-goal
+  disabled: true
+- id: repeat-tool-reminder
+  disabled: true
+- id: tool-web
+  disabled: true
+- id: mcp-resources
+  disabled: true
+- id: tool-executor-ptc
+  disabled: true
+- insert:
+    - id: mcp-desktop
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: desktop
+        transport: streamable-http
+        url: http://desktop:8000/mcp
+        headers:
+          Authorization: !!js "'Bearer ' + process.env.DESKTOP_MCP_TOKEN"
+        startupTimeoutMs: 30000
+        toolCallTimeoutMs: 60000
+        failOnStartupError: true
+        reconnect:
+          enabled: false
+    - id: rtc-desktop
+      name: /opt/harness/config/desktop.mjs
+    - id: rtc-budget
+      name: /opt/harness/config/budget.mjs
+- id: session-persistence-jsonl
+  config:
+    root: /output/dsh/sessions
+    compression: none
+- id: session-log-deepseek
+  disabled: true

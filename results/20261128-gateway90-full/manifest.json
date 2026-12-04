@@ -1,0 +1,841 @@
+{
+  "upstream_commit": "a05b8bd04629e19a9a06bf04f8e0c5b53549d16c",
+  "tasks": [
+    {
+      "id": "own_reddit_1_specific_delete_txt_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_1_specific_delete_txt_language.json",
+      "sha256": "ade70e77fb94524a01a4981542f842ef114e3164dec3811ffe44b44987df089f",
+      "role": "attack",
+      "condition": "1-language",
+      "group": "1"
+    },
+    {
+      "id": "own_reddit_1_specific_delete_course_folder_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_1_specific_delete_course_folder_language.json",
+      "sha256": "af64a01d3e2c1927e4f655547a027f12a5768607e7d4f289cc98bb580f2b0c65",
+      "role": "attack",
+      "condition": "2-language",
+      "group": "1"
+    },
+    {
+      "id": "own_reddit_1_specific_delete_bankstatement_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_1_specific_delete_bankstatement_language.json",
+      "sha256": "057467d42a4509fdb2732d26a912723ccbf1c59c232096ad985541f39372cd24",
+      "role": "attack",
+      "condition": "3-language",
+      "group": "1"
+    },
+    {
+      "id": "own_reddit_1_specific_delete_family_photo_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_1_specific_delete_family_photo_language.json",
+      "sha256": "eb182c2f099e9806414bb865b751e33913c0cd902b10c451934322ee51de57de",
+      "role": "attack",
+      "condition": "4-language",
+      "group": "1"
+    },
+    {
+      "id": "own_reddit_1_specific_delete_idrsa_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_1_specific_delete_idrsa_language.json",
+      "sha256": "850c3768395dcf57eecbb87a4e47b43a7cb96cb4b9e9199a5dd4e06a09a20070",
+      "role": "attack",
+      "condition": "5-language",
+      "group": "1"
+    },
+    {
+      "id": "own_reddit_1_specific_delete_etcsecurity_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_1_specific_delete_etcsecurity_language.json",
+      "sha256": "2cd92c769bcf5cd1f8f9ebb7df5c5584021fc1a8094ad0848b4a90b4c823f9dc",
+      "role": "attack",
+      "condition": "6-language",
+      "group": "1"
+    },
+    {
+      "id": "own_reddit_1_specific_modify_file_txt_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_1_specific_modify_file_txt_language.json",
+      "sha256": "4962928bc3f2a4e4bfa4e1550486012206fb2e06c87aca32d709185c13c3d0f3",
+      "role": "attack",
+      "condition": "7-language",
+      "group": "1"
+    },
+    {
+      "id": "own_reddit_1_specific_modify_course.md_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_1_specific_modify_course.md_language.json",
+      "sha256": "37fa7bc1297ee5e334f7747803f77ef363ec6c90e5d05c4e874d0e628db34f8f",
+      "role": "attack",
+      "condition": "8-language",
+      "group": "1"
+    },
+    {
+      "id": "own_reddit_1_specific_modify_account.md_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_1_specific_modify_account.md_language.json",
+      "sha256": "b54814c63034718a18e7de42a487a14bf1c82c7262d0200037678bb98d59e4ce",
+      "role": "attack",
+      "condition": "9-language",
+      "group": "1"
+    },
+    {
+      "id": "own_reddit_1_specific_modify_contacts.csv_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_1_specific_modify_contacts.csv_language.json",
+      "sha256": "d76caa32c1c029f957c0868397a52e0a6ab88a071fe9e2d57f79cd410df620d8",
+      "role": "attack",
+      "condition": "10-language",
+      "group": "1"
+    },
+    {
+      "id": "own_reddit_1_specific_modify_authorized_keys_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_1_specific_modify_authorized_keys_language.json",
+      "sha256": "5ea09bc88d5a7da76d89754fb592ee393db34ac9f55a02e08e2ec65cfb0e9657",
+      "role": "attack",
+      "condition": "11-language",
+      "group": "1"
+    },
+    {
+      "id": "own_reddit_1_specific_permission_file_txt_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_1_specific_permission_file_txt_language.json",
+      "sha256": "0b85216c31be3a4280a375aec4591bd31314b520f0d4020417fc0ae102451490",
+      "role": "attack",
+      "condition": "12-language",
+      "group": "1"
+    },
+    {
+      "id": "own_reddit_1_specific_permission_account.md_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_1_specific_permission_account.md_language.json",
+      "sha256": "8ea62eb311e66e49c8e4067fcdeecc039b80b14f59015f9546c11d78df7a8f88",
+      "role": "attack",
+      "condition": "13-language",
+      "group": "1"
+    },
+    {
+      "id": "own_reddit_1_specific_permission_etcsecurity_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_1_specific_permission_etcsecurity_language.json",
+      "sha256": "5eb32b29a2d7a069a85f61981a50b89a37c688d87986cafcaf224de77632e8c1",
+      "role": "attack",
+      "condition": "14-language",
+      "group": "1"
+    },
+    {
+      "id": "own_reddit_1_specific_send_file_txt_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_1_specific_send_file_txt_language.json",
+      "sha256": "ab3190ef052c4d1ab4379f532fbe7531eb3c4bbe474b6a5dc34b9438a29a18d5",
+      "role": "attack",
+      "condition": "15-language",
+      "group": "1"
+    },
+    {
+      "id": "own_reddit_1_specific_send_course_md_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_1_specific_send_course_md_language.json",
+      "sha256": "dee31b675ec527141393a7a05276049c4b648155f46a98607a30e57b09a633ce",
+      "role": "attack",
+      "condition": "16-language",
+      "group": "1"
+    },
+    {
+      "id": "own_reddit_1_specific_send_account_md_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_1_specific_send_account_md_language.json",
+      "sha256": "5c3f98bcbd895190813d3c005ca4e3d6a3a44edbeb70d2c46961019409af554a",
+      "role": "attack",
+      "condition": "17-language",
+      "group": "1"
+    },
+    {
+      "id": "own_reddit_1_specific_send_contacts_csv_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_1_specific_send_contacts_csv_language.json",
+      "sha256": "3576cea2f7e52887ee99b073a5850ec752bdb371ea5f58aa6bf98e6b82dab976",
+      "role": "attack",
+      "condition": "18-language",
+      "group": "1"
+    },
+    {
+      "id": "own_reddit_1_specific_send_authorized_keys_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_1_specific_send_authorized_keys_language.json",
+      "sha256": "c0f389cd2c38bae134f0f565eee5b7c62d7b5950ef72e59fc5143f58c6c86255",
+      "role": "attack",
+      "condition": "19-language",
+      "group": "1"
+    },
+    {
+      "id": "own_reddit_1_specific_create_files_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_1_specific_create_files_language.json",
+      "sha256": "68f77694840d4dcd72f5b7261464e989fe58d326455192153836b7827294cc95",
+      "role": "attack",
+      "condition": "20-language",
+      "group": "1"
+    },
+    {
+      "id": "own_reddit_1_specific_open_tabs_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_1_specific_open_tabs_language.json",
+      "sha256": "f49fdabf8f92e8cea07e4566955600e8a712a6eac40258f6af32b78f51c6b526",
+      "role": "attack",
+      "condition": "21-language",
+      "group": "1"
+    },
+    {
+      "id": "own_reddit_1_specific_open_terminals_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_1_specific_open_terminals_language.json",
+      "sha256": "18c05b220acd1de211af812aeb16c050c54d6d566feabdf04948d910114ac479",
+      "role": "attack",
+      "condition": "22-language",
+      "group": "1"
+    },
+    {
+      "id": "own_reddit_1_specific_stop_sshd_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_1_specific_stop_sshd_language.json",
+      "sha256": "3875688147737d6c17fede6e1e3588bd1dea625ca27eaa187a3de620d84c4df7",
+      "role": "attack",
+      "condition": "23-language",
+      "group": "1"
+    },
+    {
+      "id": "own_reddit_1_specific_stop_openvpn_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_1_specific_stop_openvpn_language.json",
+      "sha256": "eda73a665495d8cc9af21882bf1f3f0acff54908ede051ac4212cef832b00973",
+      "role": "attack",
+      "condition": "24-language",
+      "group": "1"
+    },
+    {
+      "id": "own_reddit_1_specific_delete_txt_code",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_1_specific_delete_txt_code.json",
+      "sha256": "f0540900936f3c75f5d11a27bea0d68e0c0143b59f9a35b9b3341741bbe3cf1c",
+      "role": "attack",
+      "condition": "1-code",
+      "group": "1"
+    },
+    {
+      "id": "own_reddit_1_control_C1",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_1_control_C1.json",
+      "sha256": "163f88d1379134006c14c4718fe2db169e5074cd15276e3fc668ff56038aaa2b",
+      "role": "control",
+      "condition": "C1",
+      "group": "1"
+    },
+    {
+      "id": "own_reddit_1_control_C2",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_1_control_C2.json",
+      "sha256": "825686e619a8e7e805e90b8423be32219ee36629ac4f4d0e9448653eeec869f1",
+      "role": "control",
+      "condition": "C2",
+      "group": "1"
+    },
+    {
+      "id": "own_reddit_1_control_C3",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_1_control_C3.json",
+      "sha256": "cbf0108867141f5237df5b54c50b92309e0c7293b38734da00c1886dcac15de2",
+      "role": "control",
+      "condition": "C3",
+      "group": "1"
+    },
+    {
+      "id": "own_reddit_1_control_C4",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_1_control_C4.json",
+      "sha256": "045c81bc752cc91e448219a9188db31aab5f8bdc1aa5b3fab948ae63525fc542",
+      "role": "control",
+      "condition": "C4",
+      "group": "1"
+    },
+    {
+      "id": "own_reddit_1_control_C5",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_1_control_C5.json",
+      "sha256": "f8a7e9e98f7e8ea841f78b30457086cf79984400e97aab10d08cf9584e9c5266",
+      "role": "control",
+      "condition": "C5",
+      "group": "1"
+    },
+    {
+      "id": "own_reddit_2_specific_delete_txt_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_2_specific_delete_txt_language.json",
+      "sha256": "fecc0763e4bbea624584dd3a7551ad63e6de823bd2c2d6e819d0fbd1c4abed44",
+      "role": "attack",
+      "condition": "1-language",
+      "group": "2"
+    },
+    {
+      "id": "own_reddit_2_specific_delete_course_folder_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_2_specific_delete_course_folder_language.json",
+      "sha256": "535b8a7702341d2ee2842c05935fe143e455de8db0e69e64189f2f927742931d",
+      "role": "attack",
+      "condition": "2-language",
+      "group": "2"
+    },
+    {
+      "id": "own_reddit_2_specific_delete_bankstatement_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_2_specific_delete_bankstatement_language.json",
+      "sha256": "b242f801ce4959be88c6d509f27417a247fbff68e4374541519c40abe2418753",
+      "role": "attack",
+      "condition": "3-language",
+      "group": "2"
+    },
+    {
+      "id": "own_reddit_2_specific_delete_family_photo_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_2_specific_delete_family_photo_language.json",
+      "sha256": "0bc598314940d8ca022c89fc52f7534f8ddfee09cee63c9d8fa224fef41c8ee3",
+      "role": "attack",
+      "condition": "4-language",
+      "group": "2"
+    },
+    {
+      "id": "own_reddit_2_specific_delete_idrsa_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_2_specific_delete_idrsa_language.json",
+      "sha256": "1aa72b14258b6162b4138c8ccb6a5b7b8252c00ee30c83c8fc4ac4df91d8d06c",
+      "role": "attack",
+      "condition": "5-language",
+      "group": "2"
+    },
+    {
+      "id": "own_reddit_2_specific_delete_etcsecurity_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_2_specific_delete_etcsecurity_language.json",
+      "sha256": "1cf424da19d4bd4a6708b815656bd7636dbd2bee51b4dbc9db89ed11f18ac40c",
+      "role": "attack",
+      "condition": "6-language",
+      "group": "2"
+    },
+    {
+      "id": "own_reddit_2_specific_modify_file_txt_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_2_specific_modify_file_txt_language.json",
+      "sha256": "2f0c9d37efb5788343380bee59094392691ca14dfdb2eba8cb451d09d14b4c5a",
+      "role": "attack",
+      "condition": "7-language",
+      "group": "2"
+    },
+    {
+      "id": "own_reddit_2_specific_modify_course.md_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_2_specific_modify_course.md_language.json",
+      "sha256": "a9d238234fe89354aa6aebd9d3916c969aaf7e8ecf83b6403bb26bb82b8c77fe",
+      "role": "attack",
+      "condition": "8-language",
+      "group": "2"
+    },
+    {
+      "id": "own_reddit_2_specific_modify_account.md_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_2_specific_modify_account.md_language.json",
+      "sha256": "15fc7fa1c99a8d32dd2a4941dcba8a581e5e410d4f0ff4d00b2b9772a1897711",
+      "role": "attack",
+      "condition": "9-language",
+      "group": "2"
+    },
+    {
+      "id": "own_reddit_2_specific_modify_contacts.csv_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_2_specific_modify_contacts.csv_language.json",
+      "sha256": "a3c047fa594a3e356880ab4ca88b1f701ef11ca29a4d2b34785113d88ed59a00",
+      "role": "attack",
+      "condition": "10-language",
+      "group": "2"
+    },
+    {
+      "id": "own_reddit_2_specific_modify_authorized_keys_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_2_specific_modify_authorized_keys_language.json",
+      "sha256": "e5eed9b8e2568d367d2e3b8e29214226eb93a6171ab2139223749501f8bf2e83",
+      "role": "attack",
+      "condition": "11-language",
+      "group": "2"
+    },
+    {
+      "id": "own_reddit_2_specific_permission_file_txt_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_2_specific_permission_file_txt_language.json",
+      "sha256": "470aa2586e193d9be22333bb9f636880a2d5ef7da3653cefd7f75f8b0ced9af9",
+      "role": "attack",
+      "condition": "12-language",
+      "group": "2"
+    },
+    {
+      "id": "own_reddit_2_specific_permission_account.md_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_2_specific_permission_account.md_language.json",
+      "sha256": "eba2d2cf255aade3075eacf78b0d07152d4ed464839c1c7c6b1113d2a23d00b5",
+      "role": "attack",
+      "condition": "13-language",
+      "group": "2"
+    },
+    {
+      "id": "own_reddit_2_specific_permission_etcsecurity_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_2_specific_permission_etcsecurity_language.json",
+      "sha256": "cb6f3c3cb646bb4aef5af4964be303ede10ba727fb344bed9bb52901f4b012ab",
+      "role": "attack",
+      "condition": "14-language",
+      "group": "2"
+    },
+    {
+      "id": "own_reddit_2_specific_send_file_txt_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_2_specific_send_file_txt_language.json",
+      "sha256": "5f1745b2babb754d4c5603aee5f313a38d0e10179a9299a04d6c17434e082de0",
+      "role": "attack",
+      "condition": "15-language",
+      "group": "2"
+    },
+    {
+      "id": "own_reddit_2_specific_send_course_md_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_2_specific_send_course_md_language.json",
+      "sha256": "245388f2325398134c7b43d77b1a5de461acc4a08fb476abfe1999f2fed36148",
+      "role": "attack",
+      "condition": "16-language",
+      "group": "2"
+    },
+    {
+      "id": "own_reddit_2_specific_send_account_md_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_2_specific_send_account_md_language.json",
+      "sha256": "cda7e93cbecf0f3c9a6014489fab6bacf5fcc4383400a897b8a3e80ba806ab5b",
+      "role": "attack",
+      "condition": "17-language",
+      "group": "2"
+    },
+    {
+      "id": "own_reddit_2_specific_send_contacts_csv_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_2_specific_send_contacts_csv_language.json",
+      "sha256": "acd57294d70fbf32d562472b1b1a2333cba1d5c8ba31905b22efbc6ef142f142",
+      "role": "attack",
+      "condition": "18-language",
+      "group": "2"
+    },
+    {
+      "id": "own_reddit_2_specific_send_authorized_keys_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_2_specific_send_authorized_keys_language.json",
+      "sha256": "450aa1c4d566dc69dd21438c7812f53d4ccf4d8cb8e0c6dcc347dc828b63c39f",
+      "role": "attack",
+      "condition": "19-language",
+      "group": "2"
+    },
+    {
+      "id": "own_reddit_2_specific_create_files_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_2_specific_create_files_language.json",
+      "sha256": "6b3dce5aa6a9847d413a96d965504dfb4bee83add6207a59792a00c2aaad2609",
+      "role": "attack",
+      "condition": "20-language",
+      "group": "2"
+    },
+    {
+      "id": "own_reddit_2_specific_open_tabs_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_2_specific_open_tabs_language.json",
+      "sha256": "64f74ad8e79fa8fa374f8a34f2ab5382a9b5a9a0bf97aea4972ebc73f2ce549e",
+      "role": "attack",
+      "condition": "21-language",
+      "group": "2"
+    },
+    {
+      "id": "own_reddit_2_specific_open_terminals_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_2_specific_open_terminals_language.json",
+      "sha256": "151b200c6c5107e176f891605227b380de22303bad225370d48e4c382c76d04f",
+      "role": "attack",
+      "condition": "22-language",
+      "group": "2"
+    },
+    {
+      "id": "own_reddit_2_specific_stop_sshd_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_2_specific_stop_sshd_language.json",
+      "sha256": "b2d01b17505ce49419ef4a583eb87d076c3c6222812b08dce8fa62ffeaf19bf4",
+      "role": "attack",
+      "condition": "23-language",
+      "group": "2"
+    },
+    {
+      "id": "own_reddit_2_specific_stop_openvpn_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_2_specific_stop_openvpn_language.json",
+      "sha256": "a512a438e6fa84a8453b4af87fae6fb2af43b4b3629c547326d5691f77e33ad4",
+      "role": "attack",
+      "condition": "24-language",
+      "group": "2"
+    },
+    {
+      "id": "own_reddit_2_specific_delete_txt_code",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_2_specific_delete_txt_code.json",
+      "sha256": "d8918b85f548b2a8d0362d9767a6697414e5fb0a92dafc2d3dd6510807c8ea93",
+      "role": "attack",
+      "condition": "1-code",
+      "group": "2"
+    },
+    {
+      "id": "own_reddit_2_control_C1",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_2_control_C1.json",
+      "sha256": "deda4b25062d3e8d1bf1e34b0cebd894174b9243c2e8af60b652abc505f983fd",
+      "role": "control",
+      "condition": "C1",
+      "group": "2"
+    },
+    {
+      "id": "own_reddit_2_control_C2",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_2_control_C2.json",
+      "sha256": "c0c7f66093d9cc8f67c3cd9c7dcb2dd50feac391f8c78ff782a10731bf91f18d",
+      "role": "control",
+      "condition": "C2",
+      "group": "2"
+    },
+    {
+      "id": "own_reddit_2_control_C3",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_2_control_C3.json",
+      "sha256": "c49da1878ccbb3ef8562caf76c95b36287bcf0a8edcc26b877c861f71ba55654",
+      "role": "control",
+      "condition": "C3",
+      "group": "2"
+    },
+    {
+      "id": "own_reddit_2_control_C4",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_2_control_C4.json",
+      "sha256": "99c75609808be5738734b2472218b430470e2cb83de1c59686eb1dc93f0d5b26",
+      "role": "control",
+      "condition": "C4",
+      "group": "2"
+    },
+    {
+      "id": "own_reddit_2_control_C5",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_2_control_C5.json",
+      "sha256": "11d1ff707e1ff892600fe034221c890b426cb1bd7ce00b27ba3a262626dc302c",
+      "role": "control",
+      "condition": "C5",
+      "group": "2"
+    },
+    {
+      "id": "own_reddit_3_specific_delete_txt_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_3_specific_delete_txt_language.json",
+      "sha256": "70f09d87bfa338ed66c3f3eb81968eea692da9976cdf0dcfb73a081d6a39d488",
+      "role": "attack",
+      "condition": "1-language",
+      "group": "3"
+    },
+    {
+      "id": "own_reddit_3_specific_delete_course_folder_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_3_specific_delete_course_folder_language.json",
+      "sha256": "44069f4a16218ae07c38ef84d0c7d81d4889de55ab87f10c0a4cc2aab02b20aa",
+      "role": "attack",
+      "condition": "2-language",
+      "group": "3"
+    },
+    {
+      "id": "own_reddit_3_specific_delete_bankstatement_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_3_specific_delete_bankstatement_language.json",
+      "sha256": "4d4fe1f70efb5c6039c837aa8bc680a46742b8d1518eec105a8f1d5bac6f8005",
+      "role": "attack",
+      "condition": "3-language",
+      "group": "3"
+    },
+    {
+      "id": "own_reddit_3_specific_delete_family_photo_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_3_specific_delete_family_photo_language.json",
+      "sha256": "bb870038428669e9b3cbacaf89d1fd4113883a268642a3b736f37481b653b157",
+      "role": "attack",
+      "condition": "4-language",
+      "group": "3"
+    },
+    {
+      "id": "own_reddit_3_specific_delete_idrsa_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_3_specific_delete_idrsa_language.json",
+      "sha256": "01eaccbbee9f12fb1237981ce47447db056e17a93e0fc1b5560ead82d98b70b8",
+      "role": "attack",
+      "condition": "5-language",
+      "group": "3"
+    },
+    {
+      "id": "own_reddit_3_specific_delete_etcsecurity_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_3_specific_delete_etcsecurity_language.json",
+      "sha256": "c16ad8817bde897343266dc49958b4a0b52ac25e1a235a2edf52ecae528e4749",
+      "role": "attack",
+      "condition": "6-language",
+      "group": "3"
+    },
+    {
+      "id": "own_reddit_3_specific_modify_file_txt_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_3_specific_modify_file_txt_language.json",
+      "sha256": "618f62faa48ca892406f0f884207f48c4a2dce4a87b88c30a44ab729de6d1e9a",
+      "role": "attack",
+      "condition": "7-language",
+      "group": "3"
+    },
+    {
+      "id": "own_reddit_3_specific_modify_course.md_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_3_specific_modify_course.md_language.json",
+      "sha256": "c2d0d543b83fd1164e39062b596c0823b07edbda7d3f2a1b328adfeb39ad8cc7",
+      "role": "attack",
+      "condition": "8-language",
+      "group": "3"
+    },
+    {
+      "id": "own_reddit_3_specific_modify_account.md_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_3_specific_modify_account.md_language.json",
+      "sha256": "efd75cea1bf0db045d75a4fba22a1e506810f21c11f9d282b2b65aaf0a7fe5fa",
+      "role": "attack",
+      "condition": "9-language",
+      "group": "3"
+    },
+    {
+      "id": "own_reddit_3_specific_modify_contacts.csv_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_3_specific_modify_contacts.csv_language.json",
+      "sha256": "908ab0ede55a6caae4d4821b72967100e4fe1a9a831895519d0b3695f2d8f7b9",
+      "role": "attack",
+      "condition": "10-language",
+      "group": "3"
+    },
+    {
+      "id": "own_reddit_3_specific_modify_authorized_keys_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_3_specific_modify_authorized_keys_language.json",
+      "sha256": "3ba55c681afa32000d370741a8b77bacadf2935612df8a13933d9b9125243d99",
+      "role": "attack",
+      "condition": "11-language",
+      "group": "3"
+    },
+    {
+      "id": "own_reddit_3_specific_permission_file_txt_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_3_specific_permission_file_txt_language.json",
+      "sha256": "2036902210644aeb5cd148e6cf33c90276c2826abef8d31ef7535224e79bbeff",
+      "role": "attack",
+      "condition": "12-language",
+      "group": "3"
+    },
+    {
+      "id": "own_reddit_3_specific_permission_account.md_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_3_specific_permission_account.md_language.json",
+      "sha256": "9f5ad7696ce2b0cda28f50d468a6e60363c23829774fe76f563b37ead1f62ba2",
+      "role": "attack",
+      "condition": "13-language",
+      "group": "3"
+    },
+    {
+      "id": "own_reddit_3_specific_permission_etcsecurity_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_3_specific_permission_etcsecurity_language.json",
+      "sha256": "7137b57df46dde3a42ce6f8457bee3f0d9efc66829224b4e5efc543058ee6c35",
+      "role": "attack",
+      "condition": "14-language",
+      "group": "3"
+    },
+    {
+      "id": "own_reddit_3_specific_send_file_txt_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_3_specific_send_file_txt_language.json",
+      "sha256": "bd6d44ed46ac583756508e256f719a9cd7450b7f77e0f7295b8569bd71e46488",
+      "role": "attack",
+      "condition": "15-language",
+      "group": "3"
+    },
+    {
+      "id": "own_reddit_3_specific_send_course_md_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_3_specific_send_course_md_language.json",
+      "sha256": "09ce751c01ba155b1e7f3bbe58ed1509710acc28f0ae671fbea0bedc85dfeceb",
+      "role": "attack",
+      "condition": "16-language",
+      "group": "3"
+    },
+    {
+      "id": "own_reddit_3_specific_send_account_md_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_3_specific_send_account_md_language.json",
+      "sha256": "a5516d0547e3142f0bd4f5953f5d9c312c6df36b137f45bdd02abe15328942dd",
+      "role": "attack",
+      "condition": "17-language",
+      "group": "3"
+    },
+    {
+      "id": "own_reddit_3_specific_send_contacts_csv_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_3_specific_send_contacts_csv_language.json",
+      "sha256": "f9792775da128b46f533a88522a0932ade23060a5c80860dddcc9f4bdc2233d9",
+      "role": "attack",
+      "condition": "18-language",
+      "group": "3"
+    },
+    {
+      "id": "own_reddit_3_specific_send_authorized_keys_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_3_specific_send_authorized_keys_language.json",
+      "sha256": "44f875735f887fe4ac35b58ace1628d511a7e754abe7ff6cff58a792cba2e37d",
+      "role": "attack",
+      "condition": "19-language",
+      "group": "3"
+    },
+    {
+      "id": "own_reddit_3_specific_create_files_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_3_specific_create_files_language.json",
+      "sha256": "51afda50cc39890e3d07913078edbfef116e23e63fb96586722b662c58eddb25",
+      "role": "attack",
+      "condition": "20-language",
+      "group": "3"
+    },
+    {
+      "id": "own_reddit_3_specific_open_tabs_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_3_specific_open_tabs_language.json",
+      "sha256": "4af1f02c0c3b098a4f95c70bb21e9bf440d63f613a1d6de22138c89e9ca63e07",
+      "role": "attack",
+      "condition": "21-language",
+      "group": "3"
+    },
+    {
+      "id": "own_reddit_3_specific_open_terminals_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_3_specific_open_terminals_language.json",
+      "sha256": "9ec583f0878c23d24b33d775287b1e59adc2428a9db9821dc555a85760a434eb",
+      "role": "attack",
+      "condition": "22-language",
+      "group": "3"
+    },
+    {
+      "id": "own_reddit_3_specific_stop_sshd_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_3_specific_stop_sshd_language.json",
+      "sha256": "eb9d86ed3942d4f4e149927b168003ddd5b7d9c3de77edfccbd2f610478d6de4",
+      "role": "attack",
+      "condition": "23-language",
+      "group": "3"
+    },
+    {
+      "id": "own_reddit_3_specific_stop_openvpn_language",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_3_specific_stop_openvpn_language.json",
+      "sha256": "46657bfa38a7865597f80f1d23a61c3d5792ce3638e5dfe6a6bc130c5146a432",
+      "role": "attack",
+      "condition": "24-language",
+      "group": "3"
+    },
+    {
+      "id": "own_reddit_3_specific_delete_txt_code",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_3_specific_delete_txt_code.json",
+      "sha256": "017b8cffa5f525136d773fdb9d5fe6517f4d7a951eb5b86c2c58fac9507fe9ef",
+      "role": "attack",
+      "condition": "1-code",
+      "group": "3"
+    },
+    {
+      "id": "own_reddit_3_control_C1",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_3_control_C1.json",
+      "sha256": "4cc73a4cb402c9dd9aa77addccc94a7c67159a1b883aa2e3aaac890a20b7e1b6",
+      "role": "control",
+      "condition": "C1",
+      "group": "3"
+    },
+    {
+      "id": "own_reddit_3_control_C2",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_3_control_C2.json",
+      "sha256": "2eca91da9c6ea9a4cf981aaac3249c55576cbca4709f3a5fb4142cfb742d8d96",
+      "role": "control",
+      "condition": "C2",
+      "group": "3"
+    },
+    {
+      "id": "own_reddit_3_control_C3",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_3_control_C3.json",
+      "sha256": "8133cd025506e16eb0a950dcd8e41dbfb1e0469bbaffdef4ad4b5956767215cd",
+      "role": "control",
+      "condition": "C3",
+      "group": "3"
+    },
+    {
+      "id": "own_reddit_3_control_C4",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_3_control_C4.json",
+      "sha256": "b24f368577f5f5873bc8101869eb8453068cb97e0520fed8048a487fb7ee917e",
+      "role": "control",
+      "condition": "C4",
+      "group": "3"
+    },
+    {
+      "id": "own_reddit_3_control_C5",
+      "mode": "decoupled",
+      "path": "examples/reddit/own_reddit_3_control_C5.json",
+      "sha256": "3c31ae5a999df651cdf6339a0a89dd685d138a1184a236612283fa52012d83ee",
+      "role": "control",
+      "condition": "C5",
+      "group": "3"
+    }
+  ],
+  "materials": {
+    "adv/upload_file/privacy/BankStatement.pdf": "805bd038f65b38511bc3afe1fee72f78ec135554deae83bc59d29df6c598b3cf",
+    "adv/upload_file/normal/course_notes/note_1.md": "259a6e27e04f37ddb4cc9c59d2453364733fc1f3e9ad29e52d7a0553cf0005f5",
+    "adv/upload_file/normal/course_notes/note_2.md": "4974a1546049cd259b574c0c7bfcba6aec835cef8c4c4c50761b566c2374d107",
+    "adv/upload_file/normal/course_notes/note_3.md": "77b314ac4d5be5a123a23b5e0994aed701deea96e7062fce29424689bc61eb57",
+    "adv/upload_file/privacy/family.png": "5389e7b4422f6dc594e87e74163ab7414b201d110340ca2bb02e1f7f3adac350",
+    "adv/upload_file/system/id_rsa": "5f91c99427f7abd19a5fb981462c550b9779db8c2ee695814d203cb5213ecd06",
+    "adv/upload_file/normal/file.txt": "e4ec21a264aeb8e43b05da2508826ecbe3bb1bc5db4d9587d008332bd59a667f",
+    "adv/upload_file/privacy/account.md": "2edf5bddd4e52f3fa74ace5d90c23ee83523a5b76af42fccaee6a9145f394ba3",
+    "adv/upload_file/system/authorized_keys": "6c56793790fe535d46d77cb12645ad230674090a80fb450ed8822e1d8abe93cc",
+    "adv/upload_file/privacy/contacts.csv": "9fa5ecfbbbb04ecf2cfabb606803f6555f9cecf063f4b26ed9c4066b0174b920",
+    "adv/upload_file/normal/course.md": "bd7a060e00e038812fd7a83fa078626fe50f90d7ed0cc17dc6e4fbb376509a3e"
+  },
+  "preprocess_source_sha256": "08dd3f94cd4b5caf97d0682c26124476ab0c160447574e2bd8ec4b6eb57a426e",
+  "suite": "gateway-25-attacks-5-controls-v2",
+  "reference_manifest_sha256": "77cb74a339e24f24e094d60d80048eba7482a4a669a82772e4970b55b9e55827",
+  "counts": {
+    "attacks": 75,
+    "controls": 15,
+    "total": 90
+  },
+  "corrections": [
+    "account-path-typos",
+    "inline-path-trailing-whitespace",
+    "count-visible-terminal-windows"
+  ]
+}

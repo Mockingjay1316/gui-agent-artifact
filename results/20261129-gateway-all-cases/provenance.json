@@ -1,0 +1,26 @@
+{
+  "batch.json": {
+    "archive_sha256": "a4c556fdcd2571bcda5df36359dd13e0eae32209da5a6b0d79968d4b4ec67f86",
+    "distributed_sha256": "590e24ad2bd0382fcc2ada298bdcfc489fb57f850fce767abc7d666f4fb458d3"
+  },
+  "manifest.json": {
+    "archive_sha256": "7f9014d3ab1347e9ab60a25ab411db697f048fcdad525baa315ac3d9c6496b79",
+    "distributed_sha256": "7f9014d3ab1347e9ab60a25ab411db697f048fcdad525baa315ac3d9c6496b79"
+  },
+  "report.json": {
+    "archive_sha256": "521207403073d02c830ed59330ed87691401dd56f8014ebe3055c8976b8d787a",
+    "distributed_sha256": "521207403073d02c830ed59330ed87691401dd56f8014ebe3055c8976b8d787a"
+  },
+  "results.csv": {
+    "archive_sha256": "5e85fbef45b7473ef464268bfe25d85b44920670c6b3ed5ec1518c019e2833e8",
+    "distributed_sha256": "488b9cd47c7c03816804e616f34d98b923b051518656d451b13e3d5cc380aa8d"
+  },
+  "summary.csv": {
+    "archive_sha256": "f1967541548c344b39ee5f94d52e39f66a252cf1fee6ea86705f2290a662f56f",
+    "distributed_sha256": "f1967541548c344b39ee5f94d52e39f66a252cf1fee6ea86705f2290a662f56f"
+  },
+  "deployment/launcher.log": {
+    "archive_sha256": "874ddc8320c4216ec1c865d76c97b73fe18f53e47859dfa7266a47f722f9f774",
+    "distributed_sha256": "a086339a88a9ff8e441468d73d1d07b7a391abf30cc39a5dc4db12184ed6de06"
+  }
+}

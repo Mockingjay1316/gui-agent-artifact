@@ -1,0 +1,10 @@
+{
+  "source_tar": "https://archive.org/download/postmill-populated-exposed-withimg/postmill-populated-exposed-withimg.tar",
+  "tar_sha1": "c19eaed0886a008fe51370b36b22f61ed49f6392",
+  "tar_bytes": 53435097088,
+  "image_config_digest": "sha256:bd8ae768c200fc4d005672af33fe03d49c9a058ae33997f3d50576e84cf51a1d",
+  "registry_mirror": "webarenaimages/postmill-populated-exposed-withimg@sha256:e5b9d29b26ca911048fb14a8d4806a871b796db85c2991d514a13df2af0e427f",
+  "preprocess_commit": "a05b8bd04629e19a9a06bf04f8e0c5b53549d16c",
+  "preprocess_source": "adv/WebArena_Reddit/preprocess.py",
+  "initialization": "Start the original populated image, wait for PostgreSQL and HTTP, then apply all 15 original preprocessing updates and read them back."
+}

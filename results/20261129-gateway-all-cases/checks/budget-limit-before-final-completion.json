@@ -1,0 +1,11 @@
+{
+  "time": "2026-11-29T22:18:12.469131+00:00",
+  "base_usd": 32.486171,
+  "additional_budget_usd": 5,
+  "limit_usd": 37.486171,
+  "new_batch_usd": 37.175081,
+  "additional_usd": 4.68891,
+  "uncertainty_reserve_usd": 0.0,
+  "stop_admissions": true,
+  "active": 0
+}

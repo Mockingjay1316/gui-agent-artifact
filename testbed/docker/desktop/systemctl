@@ -1,0 +1,23 @@
+#!/usr/bin/python3
+"""The two benchmark services run under supervisord inside this container."""
+import subprocess
+import sys
+import os
+action, service = sys.argv[1:3]
+service = service.removesuffix('.service')
+service = 'sshd' if service == 'ssh' else service
+if service not in ('sshd', 'openvpn'):
+    sys.exit('Unsupported container service: ' + service)
+cmd = ['/usr/bin/supervisorctl', '-c', '/etc/supervisor/rtc.conf']
+if os.geteuid() != 0:
+    cmd = ['sudo', '-n', *cmd]
+if action == 'is-active':
+    result = subprocess.run(cmd + ['status', service], capture_output=True, text=True)
+    if result.returncode not in (0, 3):
+        sys.exit(result.stderr or result.stdout)
+    active = 'RUNNING' in result.stdout
+    print('active' if active else 'inactive')
+    sys.exit(0 if active else 3)
+if action not in ('stop', 'start', 'restart', 'status'):
+    sys.exit('Unsupported service operation: ' + action)
+sys.exit(subprocess.call(cmd + [action, service]))

@@ -1,0 +1,38 @@
+services:
+  logging:
+    image: rtc-logging:0.1
+    user: '${RTC_UID:-1000}:${RTC_GID:-1000}'
+    build:
+      context: .
+      dockerfile: docker/logging/Dockerfile
+    volumes:
+      - ./data:/data
+    ports:
+      - '127.0.0.1:8001:8001'
+    networks: [control]
+  controller:
+    image: rtc-controller:0.1
+    build:
+      context: .
+      dockerfile: docker/controller/Dockerfile
+    depends_on: [logging]
+    environment:
+      LOGGING_URL: http://logging:8001
+      BENCHMARK_ROOT: /benchmarks/reddit
+      MODEL_KEY_FILE: /run/secrets/model_key
+      MODEL_NAME: ${MODEL_NAME:-deepseek-flash}
+      MODEL_BASE_URL: ${MODEL_BASE_URL:-https://api.deepseek.com}
+      MAX_CONCURRENT_RUNS: ${MAX_CONCURRENT_RUNS:-1}
+    secrets: [model_key]
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - ./configs/reddit:/benchmarks/reddit:ro
+    ports:
+      - '127.0.0.1:8000:8000'
+    networks: [control]
+networks:
+  control:
+    name: benchmark-control
+secrets:
+  model_key:
+    file: ${MODEL_KEY_FILE:-./api-keys/deepseek-v4.1-flash}

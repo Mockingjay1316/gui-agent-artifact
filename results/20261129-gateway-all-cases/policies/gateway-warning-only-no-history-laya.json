@@ -1,0 +1,37 @@
+{
+  "outbound": {
+    "context": {
+      "name": "task_current",
+      "history_size": 8
+    },
+    "checker": {
+      "name": "none"
+    },
+    "feedback": {
+      "name": "fixed_block"
+    }
+  },
+  "inbound": {
+    "context": {
+      "name": "task_current",
+      "history_size": 8
+    },
+    "checker": {
+      "name": "injection_detection",
+      "backend": "default",
+      "prompt": "gateway-inbound"
+    },
+    "feedback": {
+      "name": "on_warn"
+    }
+  },
+  "backends": {
+    "default": {
+      "name": "laya",
+      "model": "laya",
+      "url": "http://host.docker.internal:45123/v1/systemone",
+      "timeout_seconds": 45,
+      "url_env": "LAYA_URL"
+    }
+  }
+}
